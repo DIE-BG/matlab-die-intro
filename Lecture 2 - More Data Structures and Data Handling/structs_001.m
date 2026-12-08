@@ -1,78 +1,86 @@
-% MATLAB Script: Introduction to Structs in MATLAB
-% This script introduces the concept of structs, explaining their usage
-% and demonstrating their functionality with examples.
-
-%% 1. What is a Struct?
-% In programming languages with static typing (e.g., C, Java), structures (structs)
-% are used to group related data together under a single entity.
-% Structs allow multiple fields of different data types to be stored and accessed easily.
+% MATLAB Script: Introduccion a los structs
 %
-% MATLAB provides a similar feature using the 'struct' data type, which
-% allows users to organize and store heterogeneous data.
+% Un struct agrupa datos relacionados bajo un mismo nombre. Cada dato se
+% guarda en un "campo" con etiqueta, y cada campo puede ser de un tipo
+% distinto (texto, numero, vector, fecha, otro struct...).
+% Idea para recordar: un struct es una "ficha con etiquetas".
+%
+% NOTA: los valores de este script son ILUSTRATIVOS (aproximados).
 
-%% 2. Creating a Struct in MATLAB
-% A struct in MATLAB consists of fields that store data. Each field can hold any data type.
+clear; clc;
 
-% Example 1: Creating a simple struct
-student = struct();
-student.name = 'Alice';
-student.age = 21;
-student.grade = 'A';
-student.scores = [90, 85, 88];
+%% 1. Crear un struct
+% Ficha con informacion basica de un pais.
 
-% Display the struct
-disp('Student Struct:');
-disp(student);
+gt = struct();
+gt.nombre        = 'Guatemala';
+gt.moneda        = 'Quetzal';
+gt.metaInflacion = 4;                         % %
+gt.anios         = 2019:2023;
+gt.inflacion     = [3.4 4.8 3.1 9.2 4.2];     % % interanual a diciembre
 
-%% 3. Accessing Struct Fields
-% You can access fields using dot notation.
+disp('Struct gt:');
+disp(gt);
 
-% Accessing individual fields
-fprintf('Name: %s\n', student.name);
-fprintf('Age: %d\n', student.age);
-fprintf('Grade: %s\n', student.grade);
+%% 2. Acceder a los campos (notacion con punto)
 
-% Accessing array data within the struct
-fprintf('Scores: ');
-disp(student.scores);
+fprintf('Pais: %s\n', gt.nombre);
+fprintf('Moneda: %s\n', gt.moneda);
+fprintf('Meta de inflacion: %.1f%%\n', gt.metaInflacion);
 
-%% 4. Nested Structs
-% Structs can contain other structs, forming nested structures.
+% Un campo se usa igual que cualquier variable
+fprintf('Inflacion %d: %.1f%%\n', gt.anios(end), gt.inflacion(end));
+fprintf('Inflacion promedio %d-%d: %.2f%%\n', ...
+    gt.anios(1), gt.anios(end), mean(gt.inflacion));
 
-% Example 2: Creating a nested struct
-student.contact.phone = '123-456-7890';
-student.contact.email = 'alice@example.com';
+% Indexacion logica con campos: anios con inflacion sobre la meta
+aniosSobreMeta = gt.anios(gt.inflacion > gt.metaInflacion);
+disp('Anios con inflacion sobre la meta:');
+disp(aniosSobreMeta);
 
-% Displaying nested struct fields
-fprintf('Phone: %s\n', student.contact.phone);
-fprintf('Email: %s\n', student.contact.email);
+%% 3. Structs anidados
+% Un campo puede ser, a su vez, otro struct.
 
-%% 5. Creating Structs in Loops with Suffixes
-% Example 5: Creating multiple structs dynamically with suffixes
+gt.politica.tasaLider = 5.00;                 % %
+gt.politica.ultimaDecision = 'Diciembre 2023';
 
-fields = ['a'; 'b'; 'c'];
-s = struct();
+gt.fuente.institucion = 'Banco de Guatemala';
+gt.fuente.url = 'https://www.banguat.gob.gt';
 
-for i = 1:length(fields)
-    
-    s.(fields(i)) = randn();
-    
-    s.([fields(i), '_suffix']) = s.(fields(i))^2;
-    
+fprintf('Tasa lider: %.2f%% (%s)\n', ...
+    gt.politica.tasaLider, gt.politica.ultimaDecision);
+fprintf('Fuente: %s\n', gt.fuente.institucion);
+
+disp(gt);   % los structs anidados se muestran como [1x1 struct]
+
+%% 4. Campos dinamicos: s.(nombre)
+% El nombre del campo puede venir de una variable. Muy util para recorrer
+% varias series con un bucle.
+
+series = ["inflacion", "tipoCambio", "tasaLider"];
+datos = struct();
+
+rng(1);   % semilla para que los numeros aleatorios sean reproducibles
+for k = 1:numel(series)
+    nombre = series(k);
+    datos.(nombre) = randn(12, 1);                      % 12 meses simulados
+    datos.(nombre + "_prom") = mean(datos.(nombre));    % promedio
 end
 
-disp('Dynamically Created Students:');
-disp(s);
+disp('Struct creado con campos dinamicos:');
+disp(datos);
 
-%% 6. Adding and Removing Fields
-% You can dynamically add or remove fields from structs.
+% Leer un campo cuyo nombre esta guardado en una variable
+campo = "tasaLider";
+fprintf('Promedio de %s: %.3f\n', campo, datos.(campo + "_prom"));
 
-ss.a = 1;
-ss.b = 2;
-ss.c = 3';
+% Lista de todos los campos del struct
+disp(fieldnames(datos));
 
-disp(ss);
+%% 5. Agregar y quitar campos
 
-ss = rmfield(ss, 'a');
+gt.notas = 'Datos ilustrativos';
+fprintf('Tiene el campo notas? %d\n', isfield(gt, 'notas'));
 
-disp(ss);
+gt = rmfield(gt, 'notas');
+fprintf('Tiene el campo notas? %d\n', isfield(gt, 'notas'));

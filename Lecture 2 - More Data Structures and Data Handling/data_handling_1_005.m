@@ -1,38 +1,81 @@
-% MATLAB Script: Importing and Exporting Data Using Tables
-% This script demonstrates how to load and save data using tables in MATLAB.
+% MATLAB Script: Importar y exportar datos con tablas
+%
+% 1. Leer un CSV "limpio" (indicadores_macro.csv, valores ILUSTRATIVOS).
+% 2. Transformarlo y guardarlo en Excel y CSV.
+% 3. Leer un archivo "sucio" con metadatos (data_corr.csv).
 
-% Clear workspace and command window
 clear; clc;
 
-% Define file paths
-excelFile = 'sample_data.xlsx';
-csvFile = 'sample_data.csv';
+%% 0. Rutas de los archivos
+% Si solo se escribe 'archivo.csv', MATLAB lo busca en su carpeta actual
+% (ver con pwd), que puede no ser la carpeta de este script. Por eso
+% construimos la ruta completa a partir de la ubicacion del script.
 
-%% Import Data
-% Read Excel file into a table
-tableExcel = readtable(excelFile);
+scriptDir = fileparts(mfilename('fullpath'));
+if isempty(scriptDir)        % p. ej. si se ejecuta con F9 (Evaluate Selection)
+    scriptDir = pwd;
+end
 
-disp('Data from Excel file:');
-disp(tableExcel);
+archivoCSV = fullfile(scriptDir, 'indicadores_macro.csv');
 
-% Read CSV file into a table
-tableCSV = readtable(csvFile);
+%% 1. Leer un CSV en una tabla
 
-disp('Data from CSV file:');
-disp(tableCSV);
+T = readtable(archivoCSV);
 
-%% Export Data
-% Modify the table (e.g., add a new column)
-tableExcel.NewColumn = tableExcel.Age .* 2;
+disp('Datos leidos del CSV:');
+disp(T);
 
-% Save the modified table back to an Excel file
-newExcelFile = 'modified_data.xlsx';
-writetable(tableExcel, newExcelFile);
+%% 2. Transformar
+% Tasa de interes real ex post (aprox.) = tasa de politica - inflacion
 
-disp(['Modified data saved to: ', newExcelFile]);
+T.TasaReal = T.TasaPolitica - T.Inflacion;
 
-% Save the table to a new CSV file
-newCSVFile = 'modified_data.csv';
-writetable(tableExcel, newCSVFile);
+%% 3. Exportar a Excel y a CSV
+% writetable decide el formato por la extension del archivo.
 
-disp(['Modified data saved to: ', newCSVFile]);
+archivoExcel = fullfile(scriptDir, 'indicadores_macro_modificado.xlsx');
+writetable(T, archivoExcel, 'Sheet', 'Indicadores');
+disp(['Datos guardados en: ', archivoExcel]);
+
+archivoCSVnuevo = fullfile(scriptDir, 'indicadores_macro_modificado.csv');
+writetable(T, archivoCSVnuevo);
+disp(['Datos guardados en: ', archivoCSVnuevo]);
+
+%% 4. Leer de nuevo el Excel (una hoja especifica)
+
+T_excel = readtable(archivoExcel, 'Sheet', 'Indicadores');
+
+disp('Datos leidos del Excel:');
+disp(T_excel);
+
+%% 5. Archivos "sucios": data_corr.csv
+% Los archivos del trabajo rara vez vienen limpios. Este tiene 3 filas de
+% metadatos antes de los datos y las fechas vienen como texto ('2001Q1').
+
+archivoSucio = fullfile(scriptDir, 'data_corr.csv');
+
+% Ver las primeras lineas del archivo tal como estan
+lineas = readlines(archivoSucio);
+disp(lineas(1:5));
+
+% Si se lee sin opciones, MATLAB tiene que adivinar donde empiezan los
+% datos y cuales son los nombres de las columnas:
+intentoDirecto = readtable(archivoSucio);
+disp(head(intentoDirecto));
+
+% Mejor: decirle exactamente como leerlo con opciones de importacion
+opts = delimitedTextImportOptions( ...
+    'NumVariables',  3, ...
+    'Delimiter',     ',', ...
+    'DataLines',     [4 Inf], ...                         % datos desde la linea 4
+    'VariableNames', {'Trimestre', 'ln_cpi_star', 'i_star'}, ...
+    'VariableTypes', {'string', 'double', 'double'});
+
+eeuu = readtable(archivoSucio, opts);
+
+disp('Datos leidos con opciones de importacion:');
+disp(head(eeuu));
+disp(tail(eeuu));
+
+% En data_handling_2_006.m convertimos la columna Trimestre en fechas y
+% trabajamos estos datos como timetable.
