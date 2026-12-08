@@ -1,0 +1,13 @@
+---
+title: Matlab
+author: DIE
+format: html
+---
+
+# Lecture 2
+
+
+struct  -> "ficha con etiquetas"
+cell    ->  "cajas que guardan cualquier cosa"
+table   ->  "hoja de Excel dentro de MATLAB"
+timetable -> "hoja de Excel con fechas como índice"

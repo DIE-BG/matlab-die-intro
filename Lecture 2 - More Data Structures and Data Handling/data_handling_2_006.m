@@ -11,7 +11,7 @@ disp('Generated Dates:');
 disp(dates);
 
 % Formatting dates
-datesFormatted = datestr(dates, 'yyyy-mm-dd');
+datesFormatted = string(dates, 'yyyy-mm-dd');
 disp('Formatted Dates:');
 disp(datesFormatted);
 
@@ -47,7 +47,7 @@ disp(tt);
 
 %% Importing CSV File with Dates
 % Define file path
-csvFile = 'time_series_data.csv';
+csvFile = 'data_corr.csv';
 
 ttImported = readtimetable(csvFile);
 disp('Imported Timetable:');
