@@ -68,7 +68,8 @@ disp(ttSync);
 
 %% Filtrar por fecha
 % Seleccionar solo el primer semestre de 2024
-datos2024 = ttPaises(year(ttPaises.Fecha) == 2024 & month(ttPaises.Fecha) <= 6, :);
+mask = year(ttPaises.Fecha) == 2024 & month(ttPaises.Fecha) <= 6;
+datos2024 = ttPaises(mask, :);
 disp('Datos filtrados (enero-junio 2024):');
 disp(datos2024);
 
