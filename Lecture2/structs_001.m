@@ -47,7 +47,8 @@ disp(aniosSobreMeta);
 %% 3. Structs anidados
 % Un campo puede ser, a su vez, otro struct.
 
-gt.politica.tasaLider = 5.00;                 % %
+gt.politica.tasaLider = 5.00;
+gt.politica.mes12= 3.5;               % %
 gt.politica.ultimaDecision = 'Diciembre 2023';
 
 gt.fuente.institucion = 'Banco de Guatemala';
@@ -58,6 +59,10 @@ fprintf('Tasa lider: %.2f%% (%s)\n', ...
 fprintf('Fuente: %s\n', gt.fuente.institucion);
 
 disp(gt);   % los structs anidados se muestran como [1x1 struct]
+
+[m,i]= max(gt.inflacion);
+
+gt.anios(i)
 
 %% 4. Campos dinamicos: s.(nombre)
 % El nombre del campo puede venir de una variable. Muy util para recorrer
@@ -73,7 +78,7 @@ for k = 1:numel(series)
     datos.(nombre + "_prom") = mean(datos.(nombre));    % promedio
 end
 
-
+disp(datos)
 
 disp('Struct creado con campos dinamicos:');
 disp(datos);

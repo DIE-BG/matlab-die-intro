@@ -32,15 +32,17 @@ pwd
 
 fechaM = mm(2024, 1);          % enero 2024
 fechaQ = qq(2001, 1);          % primer trimestre 2001
+fechaY = yy(2025);
 
 disp(dat2str(fechaM));         % '2024M01'
 disp(dat2str(fechaQ));         % '2001Q1'
 
 % Rangos: de una fecha a otra con :
-rangoM = qq(2024, 1) : qq(2025, 12);      % 24 meses
+rangoM = qq(2024, 1) : qq(2025, 4);      % 8 meses
 fprintf('Numero de trimestres: %d\n', rnglen(rangoM));
 disp(dat2str(rangoM(1:3)));
-%rnglen(qq(2001,1) : qq(2025,4))     % 100
+%rnglen(qq(2001,1) : qq(2025,4))     % 1
+
 % Aritmetica: sumar n significa "n periodos despues"
 disp(dat2str(fechaM + 3));     % '2024M04' (3 meses despues)
 disp(dat2str(fechaQ + 4));     % '2002Q1'  (4 trimestres despues)
@@ -53,10 +55,12 @@ disp(DateWrapper.toDatetime(rangoM(1:3)));
 % Tipo de cambio mensual SIMULADO (no son datos reales).
 
 rng(2026);
-tc = Series(rangoM, 7.80 + cumsum(0.01 * randn(16, 1)), ...
+tc = Series(rangoM, 7.80 + cumsum(0.01 * randn(8, 1)), ...
     'Tipo de cambio Q/USD (simulado)');
 
 disp(tc);
+
+tc.End
 
 % Propiedades utiles
 disp(dat2str(tc.Start));       % primera fecha

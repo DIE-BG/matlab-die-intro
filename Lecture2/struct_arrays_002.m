@@ -11,6 +11,7 @@ clear; clc;
 %% 1. Crear un struct array
 % Cada elemento paises(i) es la ficha de un pais.
 
+
 paises(1).nombre       = 'Guatemala';
 paises(1).inflacion    = 4.2;     % % interanual
 paises(1).crecimiento  = 3.5;     % % real anual
@@ -30,6 +31,7 @@ paises(4).nombre       = 'Mexico';
 paises(4).inflacion    = 4.7;
 paises(4).crecimiento  = 3.2;
 paises(4).tasaPolitica = 11.25;
+
 
 disp(paises);          % muestra el tamano y los campos
 disp(size(paises));    % 1 x 4
@@ -78,9 +80,14 @@ disp(nombres);
 %% 6. Filtrar elementos
 % Paises con inflacion por encima de su meta (indexacion logica).
 
-sobreMeta = paises([paises.inflacion] > [paises.metaInflacion]);
+mask = [paises.inflacion] > [paises.metaInflacion];
+sobreMeta = paises(mask);
 disp('Paises con inflacion sobre la meta:');
 disp({sobreMeta.nombre});
+
+
+% Tercera letra del tercer país
+paises(3).nombre(3)
 
 %% 7. Ordenar un struct array
 % sort devuelve el orden (idx), que luego se usa para reordenar.

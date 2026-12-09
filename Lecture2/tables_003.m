@@ -64,8 +64,8 @@ summary(T);   % muestra tipo, unidades y estadisticos de cada columna
 
 %% 5. Filtrar filas
 % Paises con inflacion mayor a la meta de 4% (indexacion logica).
-
-altaInflacion = T(T.Inflacion > 4, :);
+mask = T.Inflacion > 4;
+altaInflacion = T(mask, :);
 
 disp('Paises con inflacion > 4%:');
 disp(altaInflacion);
@@ -86,6 +86,9 @@ T.Inflacion           % vector (double)
 T(:, 'Inflacion')     % tabla de una columna
 T{:, 'Inflacion'}     % vector (double)
 T{1, 'Pais'}          % cell con el nombre del primer pais
+
+disp(mean(T.Inflacion))
+
 
 %% 8. Estadisticas por grupo
 % Agregamos una columna de region y calculamos promedios por grupo.

@@ -50,7 +50,8 @@ disp(T_excel);
 
 archivoReal = 'data_corr.csv';
 
-% Ver las primeras lineas del archivo tal como estan
+% Ver las primeras lineas del archivo tal como esta
+readtable('data_corr.csv')
 lineas = readlines(archivoReal);
 disp(lineas(1:5));
 

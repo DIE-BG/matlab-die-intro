@@ -1,5 +1,5 @@
 "Variables ->","ln_cpi_star","i_star","infl_ia","infl_qa","tasa_real"
-"Comments ->","Indice de inflacion subyacente PCE","Tasa de interes efectiva de fondos federales","Inflacion PCE subyacente (% a/a)","Inflacion PCE subyacente (% t/t anualizada)","Tasa real ex post (%)"
+"Comments ->","Indice de inflacion subyacente PCE","Tasa de interes efectiva de fondos federales","Indice de inflacion subyacente PCE","Indice de inflacion subyacente PCE",""
 "Class[Size] ->","tseries[24-by-1]","tseries[24-by-1]","tseries[24-by-1]","tseries[24-by-1]","tseries[24-by-1]"
 "2020Q1",4.65030606e+02,1.08333333e+00,1.59266490e+00,1.80107960e+00,-5.09331570e-01
 "2020Q2",4.64842123e+02,6.00000000e-02,9.82593700e-01,-7.53933600e-01,-9.22593700e-01

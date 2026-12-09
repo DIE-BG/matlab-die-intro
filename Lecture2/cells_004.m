@@ -49,7 +49,7 @@ resultado = C2{1, 2} + 1;      % funciona: 4.2 + 1
 disp(resultado);
 
 % Descomentar en clase para ver el error:
-% resultado = C2(1, 2) + 1;    % ERROR: no se puede sumar un cell
+%resultado = C2(1, 2) + 1;    % ERROR: no se puede sumar un cell
 
 %% 5. Uso tipico: series de distinta longitud
 % Una matriz exige que todas las columnas tengan el mismo largo;
