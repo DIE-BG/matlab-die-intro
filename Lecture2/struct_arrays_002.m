@@ -51,6 +51,9 @@ paises(2).metaInflacion = 4;
 paises(3).metaInflacion = 3;
 paises(4).metaInflacion = 3;
 
+
+
+
 %% 4. Recorrer el struct array con un bucle
 
 for i = 1:numel(paises)
@@ -65,6 +68,8 @@ end
 
 inflaciones = [paises.inflacion];
 fprintf('Inflacion promedio: %.2f%%\n', mean(inflaciones));
+
+% nombres_jt = [paises.nombre]
 
 % Para texto se usan llaves {} y se obtiene un cell array (ver cells_004.m)
 nombres = {paises.nombre};

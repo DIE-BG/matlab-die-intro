@@ -12,7 +12,7 @@ clear; clc;
 % Indicadores macroeconomicos anuales (en %) para varios paises.
 
 Pais          = {'Guatemala'; 'Honduras'; 'Costa Rica'; 'Nicaragua'; ...
-                 'Rep. Dominicana'; 'Mexico'};
+    'Rep. Dominicana'; 'Mexico'};
 Inflacion     = [4.2; 5.2; 0.5; 5.6; 4.8; 4.7];        % % interanual, dic
 CrecimientoPIB = [3.5; 3.6; 5.1; 4.6; 2.4; 3.2];       % % real anual
 TasaPolitica  = [5.00; 3.00; 6.00; 7.00; 7.00; 11.25]; % % fin de anio
@@ -109,44 +109,9 @@ disp(T);
 % Inflacion interanual de Guatemala por trimestre (ilustrativo).
 
 T3 = table({'2023T1'; '2023T2'; '2023T3'; '2023T4'}, ...
-           [8.7; 5.5; 3.9; 4.2], ...
-           [5.00; 5.00; 5.00; 5.00], ...
-           'VariableNames', {'Trimestre', 'Inflacion', 'TasaPolitica'});
+    [8.7; 5.5; 3.9; 4.2], ...
+    [5.00; 5.00; 5.00; 5.00], ...
+    'VariableNames', {'Trimestre', 'Inflacion', 'TasaPolitica'});
 
 disp('Tabla creada sin definir variables antes:');
 disp(T3);
-
-%% Equivalencia entre tablas de MATLAB y DataFrames de pandas (Python)
-%
-% 1. Crear:
-%    - MATLAB: T = table(Pais, Inflacion, CrecimientoPIB);
-%    - pandas: df = pd.DataFrame({'Pais': Pais, 'Inflacion': Inflacion,
-%                                 'CrecimientoPIB': CrecimientoPIB})
-%
-% 2. Mostrar:
-%    - MATLAB: disp(T)
-%    - pandas: print(df)
-%
-% 3. Agregar una columna:
-%    - MATLAB: T.TasaReal = T.TasaPolitica - T.Inflacion;
-%    - pandas: df['TasaReal'] = df['TasaPolitica'] - df['Inflacion']
-%
-% 4. Filtrar filas:
-%    - MATLAB: T(T.Inflacion > 4, :)
-%    - pandas: df[df['Inflacion'] > 4]
-%
-% 5. Ordenar filas:
-%    - MATLAB: sortrows(T, 'Inflacion', 'descend')
-%    - pandas: df.sort_values(by='Inflacion', ascending=False)
-%
-% 6. Estadisticas por grupo:
-%    - MATLAB: groupsummary(T, 'Region', 'mean', 'Inflacion')
-%    - pandas: df.groupby('Region')['Inflacion'].mean()
-%
-% 7. Eliminar filas:
-%    - MATLAB: T(T.DeudaPIB > 50, :) = [];
-%    - pandas: df = df[df['DeudaPIB'] <= 50]
-%
-% 8. Resumen:
-%    - MATLAB: summary(T)
-%    - pandas: df.describe()

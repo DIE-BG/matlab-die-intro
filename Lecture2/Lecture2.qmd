@@ -7,7 +7,19 @@ format: html
 # Lecture 2
 
 
-struct  -> "ficha con etiquetas"
+## Struct  
+
+Los struct son  "ficha con etiquetas"
+
+## Ejemplo 1 
+
+
+¿ Como encontrar 
+[m, i] = max(gt.inflacion);
+gt.anios(i)
+
+
+
 cell    ->  "cajas que guardan cualquier cosa"
 table   ->  "hoja de Excel dentro de MATLAB"
 timetable -> "hoja de Excel con fechas como índice"

@@ -22,6 +22,10 @@ gt.inflacion     = [3.4 4.8 3.1 9.2 4.2];     % % interanual a diciembre
 disp('Struct gt:');
 disp(gt);
 
+hn = struct();
+hn.nombre = 'Honduras';
+
+
 %% 2. Acceder a los campos (notacion con punto)
 
 fprintf('Pais: %s\n', gt.nombre);
@@ -33,8 +37,10 @@ fprintf('Inflacion %d: %.1f%%\n', gt.anios(end), gt.inflacion(end));
 fprintf('Inflacion promedio %d-%d: %.2f%%\n', ...
     gt.anios(1), gt.anios(end), mean(gt.inflacion));
 
+
 % Indexacion logica con campos: anios con inflacion sobre la meta
-aniosSobreMeta = gt.anios(gt.inflacion > gt.metaInflacion);
+mask = gt.inflacion > gt.metaInflacion;
+aniosSobreMeta = gt.anios(mask);
 disp('Anios con inflacion sobre la meta:');
 disp(aniosSobreMeta);
 
@@ -66,6 +72,8 @@ for k = 1:numel(series)
     datos.(nombre) = randn(12, 1);                      % 12 meses simulados
     datos.(nombre + "_prom") = mean(datos.(nombre));    % promedio
 end
+
+
 
 disp('Struct creado con campos dinamicos:');
 disp(datos);

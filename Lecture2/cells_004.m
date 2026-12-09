@@ -19,7 +19,9 @@ disp(C1);
 
 % Cell con valores: datos de distinto tipo y tamano
 C2 = {'Guatemala',             4.2; ...
-      [3.4 4.8 3.1 9.2 4.2],   datetime(2023, 12, 31)};
+    [3.4 4.8 3.1 9.2 4.2],   datetime(2023, 12, 31)};
+
+%C3 = ['Guatemala',             4.2,      [3.4 4.8 3.1 9.2 4.2]];
 disp(C2);
 
 %% 2. Acceder al CONTENIDO con llaves {}
@@ -38,8 +40,8 @@ disp(C2{2, 1}(3));
 %% 3. Acceder a la CAJA con parentesis ()
 
 caja = C2(1, 2);
-disp(class(caja));        % 'cell'   -> es la caja
-disp(class(C2{1, 2}));    % 'double' -> es el contenido
+disp(class(caja));
+disp(class(C2{1, 2}));
 
 %% 4. El error mas comun: operar con la caja en lugar del contenido
 
@@ -56,8 +58,8 @@ disp(resultado);
 nombresSeries = {'IPC mensual', 'PIB trimestral', 'Tasa lider'};
 rng(1);
 series = {100 + cumsum(rand(24, 1)), ...   % 24 observaciones
-          3 + randn(8, 1), ...             % 8 observaciones
-          [5.00; 5.00; 4.75; 4.50]};       % 4 observaciones
+    3 + randn(8, 1), ...             % 8 observaciones
+    [5.00; 5.00; 4.75; 4.50]};       % 4 observaciones
 
 for k = 1:numel(series)
     fprintf('%-15s: %2d observaciones, promedio %.2f\n', ...
