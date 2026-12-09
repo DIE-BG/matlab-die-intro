@@ -37,10 +37,10 @@ disp(dat2str(fechaM));         % '2024M01'
 disp(dat2str(fechaQ));         % '2001Q1'
 
 % Rangos: de una fecha a otra con :
-rangoM = mm(2024, 1) : mm(2025, 12);      % 24 meses
-fprintf('Numero de meses: %d\n', rnglen(rangoM));
+rangoM = qq(2024, 1) : qq(2025, 12);      % 24 meses
+fprintf('Numero de trimestres: %d\n', rnglen(rangoM));
 disp(dat2str(rangoM(1:3)));
-
+%rnglen(qq(2001,1) : qq(2025,4))     % 100
 % Aritmetica: sumar n significa "n periodos despues"
 disp(dat2str(fechaM + 3));     % '2024M04' (3 meses despues)
 disp(dat2str(fechaQ + 4));     % '2002Q1'  (4 trimestres despues)
@@ -53,7 +53,7 @@ disp(DateWrapper.toDatetime(rangoM(1:3)));
 % Tipo de cambio mensual SIMULADO (no son datos reales).
 
 rng(2026);
-tc = Series(rangoM, 7.80 + cumsum(0.01 * randn(24, 1)), ...
+tc = Series(rangoM, 7.80 + cumsum(0.01 * randn(16, 1)), ...
     'Tipo de cambio Q/USD (simulado)');
 
 disp(tc);
@@ -109,30 +109,9 @@ disp(valores2022);
 dReciente = databank.clip(d, qq(2020, 1), qq(2025, 4));
 disp(dat2str(dReciente.i_star.Start));
 
-%% 6. Cambiar de frecuencia y combinar
-% El tipo de cambio es mensual y los datos de EE. UU. trimestrales.
-% convert agrega de mensual a trimestral (promedio por defecto).
-
-tcQ = convert(tc, 'Q', 'Method', @mean);       % promedio trimestral
-tcQfin = convert(tc, 'Q', 'Method', 'last');   % dato de fin de trimestre
-
-disp([tcQ, tcQfin]);
-
-% Combinar series de la misma frecuencia en una sola (varias columnas)
-combinado = [tcQ, d.infl_ia, d.i_star];
-disp(combinado{tcQ.Range});                    % solo las fechas del tipo de cambio
-
-% Llevar a frecuencia anual (promedio)
-inflAnual = convert(d.infl_ia, 'Y');
-disp(inflAnual{yy(2020) : yy(2025)});
-
-
 %% 7. Exportar
 % databank.toCSV guarda en el mismo formato IRIS que data_corr.csv.
 
 databank.toCSV(d, 'eeuu_iris_desde_2020.csv', rangoReciente);
 disp('Datos guardados en: eeuu_iris_desde_2020.csv');
 
-% Puente con MATLAB puro: databank -> timetable
-tt = databank.toTimetable(d, ["infl_ia", "i_star", "tasa_real"]);
-disp(tail(tt));
