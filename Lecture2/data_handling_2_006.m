@@ -7,10 +7,7 @@
 
 clear; clc;
 
-scriptDir = fileparts(mfilename('fullpath'));
-if isempty(scriptDir)        % p. ej. si se ejecuta con F9 (Evaluate Selection)
-    scriptDir = pwd;
-end
+scriptDir = pwd;
 
 %% 1. Fechas en MATLAB
 % Primer dia de cada mes, de enero 2024 a diciembre 2025 (24 meses).
@@ -114,17 +111,6 @@ tcTrim = retime(tc, 'quarterly', 'mean');
 combinado = synchronize(tcTrim, eeuu(:, {'InflacionIA', 'i_star'}), 'intersection');
 disp('Tipo de cambio (trimestral) y datos de EE. UU.:');
 disp(combinado);
-
-%% 7. Grafica
-
-figure;
-plot(eeuu.Fecha, eeuu.InflacionIA, 'LineWidth', 1.5); hold on;
-plot(eeuu.Fecha, eeuu.i_star, 'LineWidth', 1.5);
-yline(2, '--', 'Meta 2%');
-hold off; grid on;
-legend('Inflacion PCE subyacente (% a/a)', 'Tasa de fondos federales (%)', ...
-    'Location', 'best');
-title('Estados Unidos: inflacion y tasa de politica');
 
 %% 8. Exportar
 % writetimetable guarda las fechas como primera columna.
