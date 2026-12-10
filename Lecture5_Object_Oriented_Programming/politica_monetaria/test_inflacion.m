@@ -38,30 +38,36 @@ guate.desvio()                        % sintaxis objeto.metodo()
 cr.desvio()
 dentroDeMeta(cr)                      % sintaxis metodo(objeto): es lo mismo
 
-lessThan(cr,guate);                   % sobrecarga de <  (metodo lt)
-greaterThan(cr,guate);                % sobrecarga de >  (metodo gt)
+lessThan(cr,guate)                    % true: cr tiene menos inflacion
+greaterThan(cr,guate)                 % false
 
 
 
 %% 2. Arreglo de objetos Pais desde un CSV
-T = readtable('indicadores_macro.csv', 'TextType', 'string');
+% databank.fromCSV devuelve un databank: un struct con una Series por pais
+db = databank.fromCSV('inflacion_paises.csv', 'CommentRow', {'.Comment'});
 
+nombres_paises = fieldnames(db);      % Guatemala, Honduras, CostaRica, Mexico
+metas = [4, 4, 3, 3];                 % metas ilustrativas, una por pais
+
+% Un Pais por cada serie, con su ULTIMO dato de inflacion (2024M12)
 paises = Pais.empty;
-for k = 1:height(T)
-    paises(k) = Pais(T.Pais(k), T.Inflacion(k));
+for k = 1:numel(nombres_paises)
+    x = db.(nombres_paises{k});       % IRIS Series del pais
+    paises(k) = Pais(nombres_paises{k}, x(x.End), metas(k));
 end
 
-paises                                % arreglo 1x6 de objetos Pais
-[paises.inflacion]                    % juntar una propiedad de todos
-paises.dentroDeMeta()                 % el metodo funciona con el arreglo
-[paises(paises.dentroDeMeta()).nombre]   % quienes estan dentro de meta
+disp(paises);                         % arreglo 1x4 de objetos Pais
+disp([paises.inflacion])                    % juntar una propiedad de todos
+disp(paises.desvio())
+disp(paises.dentroDeMeta())                 % el metodo funciona con el arreglo
+disp([paises(paises.dentroDeMeta()).nombre])   % quienes estan dentro de meta
 
 %% 3. SerieInflacion: crear objetos desde el CSV
 % Leer el CSV con IRIS: devuelve un databank (struct de Series)
-d = databank.fromCSV('inflacion_paises.csv', ...
-    'NameRow',          'Fecha', ...             % la fila de nombres empieza con "Fecha"
-    'DateFormat',       'YYYY-MM-01', ...        % formato de fechas del CSV: 2023-01-01
-    'EnforceFrequency', Frequency.MONTHLY);      % son datos mensuales
+% El CSV ya esta en formato IRIS: fila "Variables ->", fila ".Comment"
+% y fechas 2023M01, igual que data_corr.csv de Lecture 2.
+d = databank.fromCSV('inflacion_paises.csv', 'CommentRow', {'.Comment'});
 
 % Una SerieInflacion por cada Series del databank
 nombres = fieldnames(d);
@@ -71,21 +77,22 @@ for k = 1:numel(nombres)
     fechas = x.Start : x.End;        % rango de fechas IRIS
     series(k) = SerieInflacion(nombres{k}, fechas, x(fechas));
 end
-series
+disp(series)
 
-gtm = series(1)                       % Guatemala (llama a disp)
-mex = series(4)                       % Mexico
+gtm = series(1);                       % Guatemala
+mex = series(4);                       % Mexico
 
 gtm.valores                           % las propiedades se pueden leer
 dat2str(gtm.fechas(1))                % fecha IRIS como texto: 2023M01
 
 % Crear una serie a mano con un rango IRIS
-manual = SerieInflacion("Ejemplo", mm(2025,1):mm(2025,3), [4.1 3.9 3.8])
+manual = SerieInflacion("Zootopia", mm(2025,1):mm(2025,3), [4.1 3.9 3.8]);
 
 %% 4. Sobrecarga de operadores: el metodo minus
-brecha = gtm - mex                    % diferencial de inflacion
-desvio = gtm - 4                      % desvio respecto a la meta
-gtm                                   % gtm no cambio: clase de VALOR
+brecha = gtm - mex;                    % diferencial de inflacion
+desvio =  gtm- 4;                      % desvio respecto a la meta
+brecha_serie = gtm - d.Mexico(d.Mexico.Start : d.Mexico.End);
+gtm;                                   % gtm no cambio: clase de VALOR
 
 %% 5. Encapsulamiento y validaciones
 try
@@ -93,6 +100,14 @@ try
 catch err
     disp(err.message)
 end
+
+% La forma correcta: crear una serie NUEVA con el constructor.
+% Asi los datos vuelven a pasar por las validaciones de la clase.
+nuevos = gtm.valores;                 % copia de los valores (leer si se puede)
+nuevos(1) = 0;                        % se modifica la copia, no la serie
+gtmCorregida = SerieInflacion(gtm.pais, gtm.fechas, nuevos);
+gtmCorregida.valores(1)               % 0
+gtm.valores(1)                        % 9.4: la serie original no cambio
 
 try
     dif = gtm - manual;               % fechas distintas -> error controlado
@@ -105,7 +120,7 @@ ax = series.plot_it([], 4, 1);        % todas las series con banda de meta
 title(ax, 'Inflacion interanual');
 
 %% 7. ReglaTaylor: clase de VALOR
-regla = ReglaTaylor(1.0, 4, 0.5, 0.5)
+regla = ReglaTaylor(1.0, 4, 0.5, 0.5);
 
 regla.evaluate(4)                     % inflacion en meta -> 5%
 regla.evaluate([3 4 5 6])             % vectorizado
@@ -118,7 +133,7 @@ regla.meta                            % sigue en 4: regla no cambio
 
 %% 8. Herencia: PaisGT < Pais
 % PaisGT ES UN Pais: hereda todo y agrega la tasa lider
-gua = PaisGT(9.4, 5.0, regla)         % inflacion, tasa lider inicial, regla
+gua = PaisGT(9.4, 5.0, regla);         % inflacion, tasa lider inicial, regla
 
 isa(gua, 'Pais')                      % true: un hijo tambien es su padre
 superclasses('PaisGT')                % de quien hereda
@@ -129,15 +144,14 @@ gua.tasa                              % propiedad nueva de PaisGT
 
 gua.desvio()                          % metodo heredado de Pais, sin cambios
 gua.dentroDeMeta()                    % metodo REDEFINIDO en PaisGT
-cr.dentroDeMeta()                     % cr es Pais: usa la version del padre
-gua > cr                              % operador heredado: compara con un Pais
+lessThan(gua,cr)                      % metodo heredado: compara con un Pais
 
 %% 9. PaisGT es clase de VALOR: hay que guardar el resultado
-gua.decidir(8.7);                     % sin "gua = " el cambio se pierde
+gua.decidir(3.75);                    % sin "gua = " el cambio se pierde
 gua.tasa                              % sigue en 5
 
-gua = gua.decidir(8.7);               % ahora si
-gua.tasa                              % 12.05 = 1 + 8.7 + 0.5*(8.7 - 4)
+gua = gua.decidir(3.75);               % ahora si
+gua.tasa                              % 4.625 = 1 + 3.75 + 0.5*(3.75 - 4)
 gua.inflacion                         % propiedad heredada, actualizada
 
 %% 10. Simulacion con la serie de Guatemala y dos reglas distintas

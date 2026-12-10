@@ -5,7 +5,7 @@ classdef Pais
     %
     %   guate = Pais("Guatemala", 4.2)      % meta 4% +/- 1 por defecto
     %   cr    = Pais("Costa Rica", 0.5, 3)  % meta de 3%
-    %   cr < guate                          % compara inflacion (llama a lt)
+    %   lessThan(cr, guate)                 % compara inflacion
     %   guate.dentroDeMeta()                % true / false
     %
     %   NOTA: datos ILUSTRATIVOS.
@@ -49,7 +49,7 @@ classdef Pais
     methods
         d  = desvio(obj)
         tf = dentroDeMeta(obj)
-        tf = lessThan(p1, p2)     % p1 < p2
-        tf = greaterThan(p1, p2)     % p1 > p2
+        tf = lessThan(p1, p2)       % menos inflacion que p2
+        tf = greaterThan(p1, p2)    % mas inflacion que p2
     end
 end
