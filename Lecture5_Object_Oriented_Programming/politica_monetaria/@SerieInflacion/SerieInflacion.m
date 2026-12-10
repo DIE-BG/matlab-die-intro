@@ -14,11 +14,14 @@ classdef SerieInflacion
 
     % Se pueden leer desde afuera (s.valores) pero NO modificar
     % (s.valores(1) = 0 da error). Asi fechas y valores siempre cuadran.
+    % public, protected, privado
     properties (GetAccess = public, SetAccess = private)
         pais    = "";
         fechas            % fechas IRIS (DateWrapper), vector columna
         valores = zeros(0, 1);   % inflacion interanual, en %
     end
+
+
 
     methods
         function obj = SerieInflacion(pais, fechas, valores)

@@ -14,12 +14,12 @@ clear; clc; close all;
 
 %% 0. Iniciar IRIS
 % Cambiar la ruta a donde este instalado IRIS en cada computadora.
-rutaIRIS = '/home/rubilin/Software/IRIS_20191112';
+%rutaIRIS = '/home/rubilin/Software/IRIS_20191112';
 
-if isempty(which('irisversion'))
-    addpath(rutaIRIS);
-    irisstartup;
-end
+%if isempty(which('irisversion'))
+%    addpath(rutaIRIS);
+%    irisstartup;
+%end
 
 % MATLAB debe estar en la carpeta politica_monetaria (verificar con pwd)
 pwd
@@ -38,8 +38,8 @@ guate.desvio()                        % sintaxis objeto.metodo()
 cr.desvio()
 dentroDeMeta(cr)                      % sintaxis metodo(objeto): es lo mismo
 
-lessThan(cr,guate)                    % true: cr tiene menos inflacion
-greaterThan(cr,guate)                 % false
+cr<guate                    % true: cr tiene menos inflacion
+cr>guate                 % false
 
 
 
@@ -90,6 +90,7 @@ manual = SerieInflacion("Zootopia", mm(2025,1):mm(2025,3), [4.1 3.9 3.8]);
 
 %% 4. Sobrecarga de operadores: el metodo minus
 brecha = gtm - mex;                    % diferencial de inflacion
+brecha2 = minus(gtm,mex);
 desvio =  gtm- 4;                      % desvio respecto a la meta
 brecha_serie = gtm - d.Mexico(d.Mexico.Start : d.Mexico.End);
 gtm;                                   % gtm no cambio: clase de VALOR
@@ -128,8 +129,7 @@ regla.evaluate(gtm);                  % acepta una SerieInflacion
 
 % Una clase de valor se COPIA al asignarla
 r2 = regla;
-r2.meta = 3;
-regla.meta                            % sigue en 4: regla no cambio
+r2.meta = 3;                            % sigue en 4: regla no cambio
 
 %% 8. Herencia: PaisGT < Pais
 % PaisGT ES UN Pais: hereda todo y agrega la tasa lider
@@ -144,8 +144,8 @@ gua.tasa                              % propiedad nueva de PaisGT
 
 gua.desvio()                          % metodo heredado de Pais, sin cambios
 gua.dentroDeMeta()                    % metodo REDEFINIDO en PaisGT
-lessThan(gua,cr)                      % metodo heredado: compara con un Pais
-
+gua < cr    % metodo heredado: compara con un Pais
+gua > cr
 %% 9. PaisGT es clase de VALOR: hay que guardar el resultado
 gua.decidir(3.75);                    % sin "gua = " el cambio se pierde
 gua.tasa                              % sigue en 5

@@ -49,7 +49,7 @@ classdef Pais
     methods
         d  = desvio(obj)
         tf = dentroDeMeta(obj)
-        tf = lessThan(p1, p2)       % menos inflacion que p2
-        tf = greaterThan(p1, p2)    % mas inflacion que p2
+        tf = lt(p1, p2)       % menos inflacion que p2
+        tf = gt(p1, p2)    % mas inflacion que p2
     end
 end
