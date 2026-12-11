@@ -38,7 +38,7 @@ ax = axes();
 x = linspace(1,10);                     % 100 puntos equiespaciados entre 1 y 10
 
 % plot(x, y, 'Propiedad', valor, ...): las propiedades van en pares nombre-valor
-plot(x, sin(x), 'Linewidth', 1.5, ...   % Grosor de la línea
+h = plot(x, sin(x), 'Linewidth', 1.5, ...   % Grosor de la línea
     'marker', 'o', 'Markersize', 5,...  % Marcador circular de tamaño 5
     'Color', 'b', ...                   % Color de la línea: azul
     'MarkerFaceColor', [0.969 0.816 0.125],... % Relleno del marcador en RGB (0 a 1): amarillo
@@ -77,7 +77,7 @@ legend({'Seno', 'Coseno', 'ln'}, 'Location', 'northwest');
 r = rand(1,100);                        % 100 números aleatorios entre 0 y 1
 y = sin(x)-r;                           % Primera componente
 b = [y; r]';                            % Matriz 100x2: cada columna es una componente
-                                        % (y + r = sin(x), el "total")
+
 
 % El siguiente paso es añadir otras lineas al gráfico
 figure();
@@ -91,8 +91,6 @@ ax = axes();
 bar(b, 'stacked');                      % Barras apiladas: una por fila, columnas apiladas
 
 hold on
-% Truco visual: una línea negra gruesa y encima una blanca más delgada
-% da el efecto de línea blanca con contorno negro.
 % Nota: se grafica contra el índice (1 a 100), igual que bar, para que
 % la línea coincida con las barras.
 plot(sin(x), 'Color', 'k', 'Linewidth', 6);
@@ -100,7 +98,7 @@ plot(sin(x), 'Color', 'w', 'Linewidth', 3);
 
 ylim([-2, 1.3]);                        % Límites del eje Y
 
-hold off
+hold off   % Cierra el hold on
 
 % La leyenda solo nombra las dos primeras series (las barras)
 legend({'Azul', 'Naranja'}, 'Location', 'Best');  % 'Best' = donde estorbe menos
@@ -131,7 +129,7 @@ hold on
 plot(sin(x), 'Color', 'k', 'Linewidth', 6);
 plot(sin(x), 'Color', 'w', 'Linewidth', 3);
 
-ylim([-2, 1.3]);
+ylim([-2.5, 1.5]);
 
 hold off
 

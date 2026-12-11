@@ -118,10 +118,12 @@ axis on;
 
 % plt guarda un "handle" por línea, para cambiar sus propiedades después
 plt = plot([MODEL.PreProc.monthly.ln_ipei_mm,...
-    MODEL.PreProc.monthly.ln_ipei_mm],...
+    MODEL.PreProc.monthly.ln_ipei_mm+8],...
     'Marker', '.', ...
     'MarkerSize', 17, ...
     'LineWidth', 1.25);
+
+ylim([450,550]);
 
 legend({'SVAR50IPEI Abr 2024', 'SVAR50IPEI Abr 2024'},...
     'Location', 'Best');
@@ -141,14 +143,7 @@ title('Índice de Precios de Importaciones EEUU',...
 %% 5. Anotaciones con Sim.scripts.die_anotaciones
 % die_anotaciones(posX, posY, textos, ...) dibuja una flecha con texto que
 % señala cada punto (posX(i), posY(i)) de la gráfica.
-%
-% Importante:
-%  - Se llama al FINAL, cuando la gráfica ya tiene sus límites definitivos,
-%    porque convierte las coordenadas de los datos a posiciones de la
-%    ventana usando XLim, YLim y Position de los ejes activos (gca).
-%  - 'Container' debe ser el panel donde están los ejes (plot_p). Si se deja
-%    el valor por defecto (gcf), las flechas quedan desplazadas porque la
-%    posición de los ejes es relativa al panel, no a la figura.
+
 if ~exist('MODEL', 'var')
     model_struct = load('MODEL-2024-05.mat');
     MODEL = model_struct.MODEL;
@@ -253,4 +248,5 @@ plotedit(gcf, 'on');
 % Pausa y guarda. La extensión del nombre define el formato (.png, .pdf,
 % .fig);
 Sim.scripts.pausaGuarda('ipei_3.png');
+
 
