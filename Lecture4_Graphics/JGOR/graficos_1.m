@@ -11,6 +11,7 @@ Contenido:
   3. Varias líneas, título y leyenda
   4. Combinar barras apiladas con una línea (gráfico de contribuciones)
   5. Subplots (varios gráficos en una misma ventana)
+  6. Textos con fórmulas ('Interpreter', 'latex')
 %}
 
 %% 1. Ventana y ejes vacíos
@@ -137,3 +138,47 @@ hold off
 legend({'Azul', 'Naranja'}, 'Location', 'Best');
 
 title({'Contribuciones', 'Febrero 25'});
+
+%% 6. Textos con fórmulas: 'Interpreter', 'latex'
+% Por defecto MATLAB usa 'tex', que solo entiende _ ^ y letras griegas.
+% Con 'latex' se pueden escribir fórmulas completas (fracciones, raíces,
+% sumatorias). El texto matemático va entre signos de dólar: $...$
+%
+% Cuidado con 'latex':
+%  - Las tildes no se muestran bien: escribir \'{o} en lugar de ó.
+%  - Caracteres como % o _ fuera de $...$ dan error: escribir \% o \_.
+figure();
+
+set(gcf,...
+    'defaultaxesfontsize', 12, ...
+    'Position', [350 120 1200 700]);
+
+ax = axes();
+
+plot(x, sin(x), 'Linewidth', 1.5, 'Color', 'b');
+hold on
+plot(x, exp(-x/5).*sin(x), '--r', 'Linewidth', 1.5);  % Seno amortiguado
+hold off
+
+ylim([-1.2, 1.2]);
+
+% Título con fórmula y una tilde escrita al estilo LaTeX
+title('Funci\''{o}n amortiguada: $y = e^{-x/5}\sin(x)$', ...
+    'Interpreter', 'latex');
+
+% Etiquetas de los ejes
+xlabel('$x$', 'Interpreter', 'latex');
+ylabel('$f(x)$', 'Interpreter', 'latex');
+
+% Leyenda: el argumento también funciona aquí
+legend({'$\sin(x)$', '$e^{-x/5}\sin(x)$'}, ...
+    'Interpreter', 'latex', 'Location', 'northeast');
+
+% Texto dentro de la gráfica: text(x, y, texto) usa coordenadas de los datos.
+% Ejemplo con la fórmula de la inflación interanual.
+text(4.5, 0.9, ...
+    '$\pi_t = \frac{P_t - P_{t-12}}{P_{t-12}} \times 100$', ...
+    'Interpreter', 'latex', 'FontSize', 16);
+
+% Los números de los ejes también pueden usar LaTeX
+set(gca, 'TickLabelInterpreter', 'latex');
