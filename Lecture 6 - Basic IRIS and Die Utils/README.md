@@ -1,6 +1,6 @@
 # Lección 6 · Introducción a IRIS
 
-Tres ejercicios en frecuencia trimestral. Los datos son sintéticos y los
+Cuatro ejercicios en frecuencia trimestral. Los datos son sintéticos y los
 parámetros se calibran en `setparam_*.m`: no se estima ningún modelo. No se
 necesita instalar OSST ni las utilidades del DIE para ejecutar estos ejemplos.
 
@@ -102,6 +102,44 @@ construcción: `exogenize` los marca explícitamente en el segundo escenario,
 pero el intercambio de papeles ocurre solo en el tercero. Los choques se
 expresan en las unidades de `d4_ln_cpi`, no en desviaciones estándar.
 
+## 4. SVAR(1) bivariado de Cholesky: respuestas al impulso
+
+```matlab
+run(fullfile(LECTURE_DIR, 'svar2_cholesky', 'plot_irf_svar2_cholesky.m'))
+```
+
+El [modelo](svar2_cholesky/model_svar2_cholesky.mod) sigue el orden `USA2_1`
+de OSST: **inflación interanual primero, tasa de política después**. Es un
+modelo calibrado para aprender el flujo de IRIS: no usa datos históricos,
+archivos CSV ni el código de OSST.
+
+- **Medición y transformación.** Los observables exactos son el nivel
+  `m_ln_cpi_star = ln_cpi_star` ($100\log$ del índice de precios) y
+  `m_i_star = i_star` (porcentaje anual). La identidad en el `.mod`,
+  `ln_cpi_star = ln_cpi_star{-4} + d4_ln_cpi_star`, define el cambio
+  logarítmico interanual sin calcularlo en el script. La tasa de política
+  entra en nivel, no como diferencia interanual.
+- **Calibración e identificación.** El [setparam](svar2_cholesky/setparam_svar2_cholesky.m)
+  parte de una matriz de rezagos $A_1$, una covarianza reducida $\Sigma_e$ y
+  medias de largo plazo inventadas. Con $PP^\top=\Sigma_e$, Cholesky inferior
+  da el impacto $P$. En el `.mod` se asignan $B_0=P^{-1}$, $B_1=B_0A_1$ y
+  $\psi=B_0(I-A_1)x_{ss}$. Una unidad de choque estructural equivale a una
+  desviación estándar; no significa que cada variable cambie un punto.
+- **Cálculo de las IRF.** El [script](svar2_cholesky/plot_irf_svar2_cholesky.m)
+  resuelve el modelo, comprueba la senda de referencia y usa `steadydb` para
+  inicializarla. Simula cada choque por separado y resta la trayectoria sin
+  choques. Comprueba que las respuestas coinciden con $A_1^h P$ y las grafica
+  en cuatro paneles, del impacto ($h=0$) al trimestre 20. Igual que en el
+  ejemplo de IPC, la advertencia de `sstate` sobre primeras diferencias es
+  esperada por las raíces unitarias estacionales del nivel de precios.
+
+**Para practicar:** en esta calibración, el choque de política no mueve la
+inflación al impacto por el orden de Cholesky, ni después porque se conserva
+la restricción de OSST de excluir la tasa rezagada de la ecuación de
+inflación. Cambia únicamente `A1(1,2)` en el `setparam` a un valor pequeño
+distinto de cero y verifica que el impacto siga siendo cero pero aparezca
+una respuesta a partir del siguiente trimestre. No es un resultado empírico.
+
 ## Regenerar los CSV
 
 Ambos archivos se incluyen listos para usar. Cada generador reemplaza solo su
@@ -123,5 +161,5 @@ tabla cambian. Para mostrar el resultado en una gráfica, ejecuta
 
 [`day 2/`](day%202/) conserva los ejemplos previos de pronóstico, respuestas
 al impulso y descomposiciones de choques y varianza. Usa su propio modelo
-(`model_02.mod`) y sus propios datos; no es un requisito para los tres
+(`model_02.mod`) y sus propios datos; no es un requisito para los cuatro
 primeros ejercicios.
