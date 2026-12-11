@@ -35,15 +35,16 @@ set(gcf,...
 
 ax = axes();
 
-x = linspace(1,10);                     % 100 puntos equiespaciados entre 1 y 10
+x = linspace(1,10);
+y = sin(x);                    % 100 puntos equiespaciados entre 1 y 10
 
 % plot(x, y, 'Propiedad', valor, ...): las propiedades van en pares nombre-valor
-h = plot(x, sin(x), 'Linewidth', 1.5, ...   % Grosor de la línea
+h = plot(x, y, 'Linewidth', 1.5, ...   % Grosor de la línea
     'marker', 'o', 'Markersize', 5,...  % Marcador circular de tamaño 5
     'Color', 'b', ...                   % Color de la línea: azul
     'MarkerFaceColor', [0.969 0.816 0.125],... % Relleno del marcador en RGB (0 a 1): amarillo
     'MarkerEdgeColor', 'none');         % Sin borde en los marcadores
-
+%['b', 'r', 'g', 'k', 'w']
 %% 3. Varias líneas, título y leyenda
 % El siguiente paso es añadir otras lineas al gráfico
 figure();
@@ -66,7 +67,7 @@ plot(x, log(x), '--g', 'Linewidth', 1.5);         % '--g' = línea discontinua v
 hold off                                % El próximo plot volverá a reemplazar
 
 % Un cell array {...} en el título lo escribe en varios renglones
-title({'Múltiples gráficos', 'enero 2025'});
+title({'Múltiples gráficos', 'enero 2025', 'diciembre 2026'});
 
 % Un nombre por línea, en el mismo orden en que se graficaron
 legend({'Seno', 'Coseno', 'ln'}, 'Location', 'northwest');

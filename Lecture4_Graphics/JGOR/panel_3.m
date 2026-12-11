@@ -25,7 +25,7 @@ set( ...
     'defaultaxesfontsize',12, ...
     'Position', [1 42.0182 1417.1 976.73] ...  % Casi pantalla completa
     );
-
+% [izquierda, abajo, ancho, alto]
 % Panel contenedor que ocupa toda la figura
 main_p = uipanel('Units','normalized');
 
@@ -43,8 +43,8 @@ main_p = uipanel('Units','normalized');
 % ----- Panel de gráfica -----
 plot_p = uipanel( ...
     main_p, ...                         % Va dentro del panel principal
-    'Position', [0, 1 - 0.8, 1, 0.8], ...  % [x y ancho alto]: empieza en 0.2 y mide 0.8
-    'BackgroundColor', [1, 1, 1] ...    % Fondo blanco
+    'Position', [0, 0.2, 1, 0.8], ...  % [x y ancho alto]: empieza en 0.2 y mide 0.8
+    'BackgroundColor', [0.96, 0.96, 1] ...    % Fondo blanco
     );
 
 % Ejes dentro del panel, con márgenes para etiquetas y título
@@ -66,13 +66,13 @@ ax = axes(plot_p, 'Units','normalized' ,'Position', [0.1 0.1 0.85 0.8]);
 % ----- Panel de tabla -----
 table_p = uipanel( ...
     main_p, ...
-    'Position', [0, 1 - 0.8 - 0.20, 1, 0.20], ...  % Empieza en 0 y mide 0.2
+    'Position', [0, 0, 1, 0.20], ...  % Empieza en 0 y mide 0.2
     'BackgroundColor', [1, 1, 1]);
 
 % Datos de la tabla: una columna por serie, una fila por fecha (dic-2023 a abr-2024)
 data_table = [];
 data_table(:, 1) = MODEL.PreProc.monthly.ln_ipei_mm(mm(2023,12):mm(2024,4));
-data_table(:, 2) = MODEL.PreProc.monthly.ln_ipei_mm(mm(2023,12):mm(2024,4));
+data_table(:, 2) = MODEL.PreProc.monthly.ln_cpi_mm(mm(2023,12):mm(2024,4));
 
 % Color del texto de cada serie en la tabla (RGB): rojo, azul
 % NOTA: las líneas se colorean azul y rojo; conviene usar
@@ -85,10 +85,10 @@ Sim.scripts.plot_data_table( ...
     mm(2023,12):mm(2024,4), ...         % Rango de fechas (columnas de la tabla)
     data_table, ...                     % Datos (una columna por serie)
     'Parent', table_p, ...              % Dibuja la tabla en el panel inferior
-    'SeriesNames', {'SVAR50IPEI Abr 2024', 'SVAR50IPEI Abr 2024'},... % Nombre de cada fila
+    'SeriesNames', {'SVAR50IPEI Abr 2024', 'SVAR50CPI Abr 2024'},... % Nombre de cada fila
     'TextColor', text_Color, ...
     'ColNameWidth', 0.23, ...           % Ancho de la columna de nombres
-    'FontSize', 11 ...
+    'FontSize', 12 ...
     );
 
 %% 4. Graficar en los ejes del panel superior
@@ -106,10 +106,10 @@ ax = axes(plot_p, 'Units','normalized' ,'Position', [0.1 0.1 0.85 0.8]);
 table_p = uipanel(main_p, 'Position', [0, 0, 1, 0.2], 'BackgroundColor', [1, 1, 1]);
 data_table = [];
 data_table(:, 1) = MODEL.PreProc.monthly.ln_ipei_mm(mm(2023,12):mm(2024,4));
-data_table(:, 2) = MODEL.PreProc.monthly.ln_ipei_mm(mm(2023,12):mm(2024,4));
+data_table(:, 2) = MODEL.PreProc.monthly.ln_cpi_mm(mm(2023,12):mm(2024,4));
 Sim.scripts.plot_data_table(mm(2023,12):mm(2024,4), data_table, ...
     'Parent', table_p, ...
-    'SeriesNames', {'SVAR50IPEI Abr 2024', 'SVAR50IPEI Abr 2024'}, ...
+    'SeriesNames', {'SVAR50IPEI Abr 2024', 'SVAR50CPI Abr 2024'}, ...
     'TextColor', [[1,0, 0]; [0 0 1]], 'ColNameWidth', 0.23, 'FontSize', 11);
 
 % ----- Gráfica -----
@@ -118,14 +118,14 @@ axis on;
 
 % plt guarda un "handle" por línea, para cambiar sus propiedades después
 plt = plot([MODEL.PreProc.monthly.ln_ipei_mm,...
-    MODEL.PreProc.monthly.ln_ipei_mm+8],...
+    MODEL.PreProc.monthly.ln_cpi_mm],...
     'Marker', '.', ...
     'MarkerSize', 17, ...
     'LineWidth', 1.25);
 
-ylim([450,550]);
+ylim([300,550]);
 
-legend({'SVAR50IPEI Abr 2024', 'SVAR50IPEI Abr 2024'},...
+legend({'SVAR50IPEI Abr 2024', 'SVAR50CPI Abr 2024'},...
     'Location', 'Best');
 
 % Colors

@@ -26,6 +26,7 @@ for i = 1:10
     name{i} = strcat('y_', num2str(i));           % Guarda el nombre para la leyenda
 end
 
+names = fieldnames(y)';
 %% 2. Graficar todas las series con un ciclo
 % Inicializamos el gráfico
 figure();
@@ -65,7 +66,7 @@ for i = 1:10
     hold on
 end
 
-lgd = legend(name_i, 'Interpreter', 'none', 'Location', 'southoutside');
+lgd = legend(name, 'Interpreter', 'none', 'Location', 'southoutside');
 legend('boxoff')
 lgd.NumColumns = 5;
 
@@ -82,6 +83,6 @@ for i = 1:10
 
     plot(y.(strcat('y_', num2str(i))));
 
-    title(name_i{i}, 'Interpreter', 'none') % Título de cada subplot = nombre de la serie
+    title(name{i}, 'Interpreter', 'none') % Título de cada subplot = nombre de la serie
 
 end
